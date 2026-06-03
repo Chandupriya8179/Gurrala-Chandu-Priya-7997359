@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Local Community Event Portal</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to right, #eef2f3, #dfe9f3);
+    }
+
+    header {
+      background: linear-gradient(135deg, #8836a1, #4e0d62);
+      color: white;
+      text-align: center;
+      padding: 40px 20px;
+    }
+
+    header h1 {
+      font-size: 42px;
+      margin-bottom: 10px;
+    }
+
+    header p {
+      font-size: 18px;
+    }
+
+    .container {
+      width: 90%;
+      margin: auto;
+      padding: 30px 0;
+    }
+
+    .hero {
+      background: white;
+      padding: 25px;
+      border-radius: 18px;
+      margin-bottom: 30px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+      text-align: center;
+    }
+
+    .hero h2 {
+      color: #4e0d62;
+      margin-bottom: 10px;
+    }
+
+    .filters,
+    .form-box {
+      background: white;
+      padding: 25px;
+      border-radius: 18px;
+      margin-bottom: 30px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    .filters h2,
+    .form-box h2 {
+      margin-bottom: 20px;
+      color: #333;
+    }
+
+    select,
+    input,
+    button {
+      padding: 12px;
+      margin: 8px 0;
+      border-radius: 8px;
+      border: 1px solid #aaa;
+      font-size: 15px;
+      width: 100%;
+    }
+
+    button {
+      background: linear-gradient(135deg, #4e0d62, #78387b);
+      color: white;
+      border: none;
+      cursor: pointer;
+      transition: 0.3s;
+      font-weight: bold;
+    }
+
+    button:hover {
+      transform: scale(1.03);
+      background: linear-gradient(135deg, #8836a1, #4e0d62);
+    }
+
+    .events {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 25px;
+      margin-bottom: 30px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+      transition: 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+    }
+
+    .card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+    }
+
+    .card-content {
+      padding: 20px;
+    }
+
+    .card-content h3 {
+      color: #4e0d62;
+      margin-bottom: 10px;
+    }
+
+    .card-content p {
+      margin-bottom: 10px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: #e3f2fd;
+      color: #4e0d62;
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+
+    .button-group {
+      display: flex;
+      gap: 10px;
+      margin-top: 15px;
+    }
+
+    .success {
+      color: green;
+      font-size: 18px;
+      font-weight: bold;
+      margin-top: 10px;
+    }
+
+    .error {
+      color: #4e0d62;
+      font-size: 14px;
+    }
+
+    #loading {
+      display: none;
+      text-align: center;
+      font-size: 22px;
+      color: #4e0d62;
+      margin: 20px;
+    }
+
+    footer {
+      background: #222;
+      color: white;
+      text-align: center;
+      padding: 18px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1>Local Community Event Portal</h1>
+    <p>Explore exciting events happening in your city</p>
+  </header>
+
+  <div class="container">
+
+    <div class="hero">
+      <h2>Welcome to the Event Hub</h2>
+      <p>Search, filter and register for community events easily.</p>
+    </div>
+
+    <div class="filters">
+      <h2>Search & Filter Events</h2>
+      
+      <select id="categoryFilter">
+        <option value="All">All Categories</option>
+        <option value="Music">Music</option>
+        <option value="Workshop">Workshop</option>
+        <option value="Sports">Sports</option>
+        <option value="Food">Food</option>
+        <option value="Technology">Technology</option>
+      </select>
+
+      <input type="text" id="searchInput" placeholder="Search event name">
+    </div>
+
+    <div id="loading">Loading events...</div>
+
+    <div class="events" id="eventsContainer"></div>
+
+    <div class="form-box">
+      <h2>Event Registration Form</h2>
+
+      <form id="registrationForm">
+
+        <input type="text" name="username" placeholder="Enter your name">
+        <span class="error" id="nameError"></span>
+
+        <input type="email" name="email" placeholder="Enter your email">
+        <span class="error" id="emailError"></span>
+
+        <select name="eventName" id="eventSelect"></select>
+        <span class="error" id="eventError"></span>
+
+        <button type="submit" id="registerBtn">Complete Registration</button>
+
+      </form>
+
+      <p id="message"></p>
+
+    </div>
+
+  </div>
+
+  <footer>
+    <p>React helps developers create reusable UI components easily.</p>
+  </footer>
+
+  <script src="main.js"></script>
+
+</body>
+
+</html>

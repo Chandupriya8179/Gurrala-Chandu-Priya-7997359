@@ -1,0 +1,14 @@
+npm init -y
+
+npm install bootstrap sass
+
+Create:
+scss/custom.scss
+
+Import Bootstrap:
+
+@import "../node_modules/bootstrap/scss/bootstrap";
+
+Compile:
+
+sass scss/custom.scss css/custom.css

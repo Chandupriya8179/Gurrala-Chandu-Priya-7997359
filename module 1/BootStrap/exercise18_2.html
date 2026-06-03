@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Accordion</title>
+
+<link rel="stylesheet" href="bootstrap-5.3.8-dist/bootstrap-5.3.8-dist/css/bootstrap.min.css">
+</head>
+<body>
+
+<div class="container mt-5">
+
+<div class="accordion" id="demoAccordion">
+
+<div class="accordion-item">
+<h2 class="accordion-header">
+<button class="accordion-button" data-bs-toggle="collapse" data-bs-target="#one">
+Question 1
+</button>
+</h2>
+
+<div id="one" class="accordion-collapse collapse show">
+<div class="accordion-body">
+Answer for question 1.
+</div>
+</div>
+</div>
+
+<div class="accordion-item">
+<h2 class="accordion-header">
+<button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#two">
+Question 2
+</button>
+</h2>
+
+<div id="two" class="accordion-collapse collapse">
+<div class="accordion-body">
+Answer for question 2.
+</div>
+</div>
+</div>
+
+</div>
+
+</div>
+
+<script src="bootstrap-5.3.8-dist/bootstrap-5.3.8-dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,124 @@
+<!-- REPLACE success.html WITH THIS -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Event Bill</title>
+
+<style>
+
+body{
+    font-family: Arial;
+    background: #f4f8fb;
+    margin: 0;
+    padding: 40px;
+}
+
+.bill{
+    width: 450px;
+    margin: auto;
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px gray;
+}
+
+h1{
+    text-align: center;
+    color: #1e3a8a;
+}
+
+hr{
+    margin: 20px 0;
+}
+
+p{
+    font-size: 18px;
+}
+
+.total{
+    color: green;
+    font-weight: bold;
+    font-size: 22px;
+}
+
+button{
+    width: 100%;
+    padding: 12px;
+    background: #1e3a8a;
+    color: white;
+    border: none;
+    margin-top: 20px;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="bill">
+
+<h1>Event Registration Bill</h1>
+
+<hr>
+
+<p><b>Name:</b> <span id="username"></span></p>
+
+<p><b>Event:</b> <span id="eventname"></span></p>
+
+<p><b>Registration Fee:</b> ₹<span id="fee"></span></p>
+
+<p><b>GST (18%):</b> ₹<span id="gst"></span></p>
+
+<hr>
+
+<p class="total">
+Total Amount: ₹<span id="total"></span>
+</p>
+
+<button onclick="window.print()">
+Download / Print Bill
+</button>
+
+</div>
+
+<script>
+
+/* GET DATA */
+let username = localStorage.getItem("username");
+let eventname = localStorage.getItem("eventname");
+
+/* SHOW DATA */
+document.getElementById("username").innerHTML = username;
+document.getElementById("eventname").innerHTML = eventname;
+
+/* EVENT FEES */
+let amount = 0;
+
+if(eventname == "Music Night"){
+    amount = 200;
+}
+else if(eventname == "Food Festival"){
+    amount = 150;
+}
+else if(eventname == "Art Workshop"){
+    amount = 300;
+}
+
+/* GST CALCULATION */
+let gst = amount * 0.18;
+let total = amount + gst;
+
+/* DISPLAY BILL */
+document.getElementById("fee").innerHTML = amount;
+document.getElementById("gst").innerHTML = gst;
+document.getElementById("total").innerHTML = total;
+
+</script>
+
+</body>
+</html>
